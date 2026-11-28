@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { connection } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import { addPeriod, todayISO } from "@/lib/format";
@@ -14,6 +15,7 @@ function createPublicClient() {
 }
 
 export const getSettings = cache(async () => {
+  await connection();
   const { data, error } = await createPublicClient().from("settings").select("*").eq("id", 1).single();
   if (error || !data) throw new Error(`Gagal memuat pengaturan: ${error?.message}`);
   return data;
