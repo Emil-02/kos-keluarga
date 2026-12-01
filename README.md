@@ -1,7 +1,7 @@
 # Kos Keluarga — Website & Sistem Pengelolaan Kos
 
-> **Catatan:** versi multi-usaha (multi-tenant) dari proyek ini ada di
-> [umkm-kit](https://github.com/Emil-02/umkm-kit). Repo ini tetap berguna
+> **Catatan:** versi multi-usaha (multi-tenant) dari proyek ini sedang
+> dikembangkan secara terpisah sebagai UMKM-Kit. Repo ini tetap berguna
 > sebagai contoh deployment satu lokasi.
 
 [![CI](https://github.com/Emil-02/kos-keluarga/actions/workflows/ci.yml/badge.svg)](https://github.com/Emil-02/kos-keluarga/actions/workflows/ci.yml)
