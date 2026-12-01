@@ -8,6 +8,8 @@
 
 Website kos lengkap untuk satu lokasi dengan sewa **harian, mingguan, dan bulanan**:
 
+![Beranda dan halaman booking Kos Keluarga di desktop dan HP](docs/screenshot.png)
+
 - **Website publik**: beranda, info kamar, fasilitas, peraturan, kontak, tombol WhatsApp.
 - **Booking online**: calon penghuni mengisi data + foto KTP, sistem cek ketersediaan kamar.
 - **Panel admin** (`/admin`): kelola kamar, booking, penghuni, tagihan, verifikasi bukti bayar, keluhan, pengumuman, keuangan (ekspor CSV), konten website, dan pengaturan harga/rekening/QRIS.
