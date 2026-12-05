@@ -36,6 +36,7 @@ npm run dev             # buka http://localhost:3000
 - Studio database: http://127.0.0.1:55423
 - Email lokal (reset password, dll.): http://127.0.0.1:55424
 - Setelah mengubah migrasi: `npm run db:reset && npm run db:types`
+- Pengujian: `npm test` menjalankan unit test logika murni (periode tagihan, pengingat, format Rupiah/terbilang, ekspor CSV) di `tests/` dengan `node:test` bawaan — perlu Node.js 22.18+ (TypeScript dijalankan langsung tanpa kompilasi). CI juga menjalankan `npm run lint` dan `npm run typecheck`.
 
 Login admin di `/login`, lalu buka **Pengaturan** untuk mengisi nama kos, alamat, harga, nomor WhatsApp, rekening, dan QRIS.
 

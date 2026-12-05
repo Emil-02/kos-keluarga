@@ -1,14 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { csvCell } from "@/lib/csv";
 import { addPeriod, todayISO } from "@/lib/format";
-
-function csvCell(value: string | number | null | undefined) {
-  const s = String(value ?? "");
-  // cegah formula injection di Excel/Sheets
-  const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
-  return /[",\n;]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
-}
 
 /** Ekspor pemasukan & pengeluaran satu bulan sebagai CSV. */
 export async function GET(request: NextRequest) {

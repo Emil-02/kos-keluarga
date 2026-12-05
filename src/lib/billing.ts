@@ -3,11 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { notify } from "@/lib/notifications";
 import { newInvoiceText, reminderText } from "@/lib/notifications/templates";
 import { daysBetween, todayISO } from "@/lib/format";
-
-/** Hari (relatif jatuh tempo) kapan pengingat dikirim. Negatif = sudah terlambat. */
-const REMINDER_DAYS = new Set([3, 1, 0]);
-const OVERDUE_EVERY_DAYS = 3;
-const OVERDUE_MAX_DAYS = 30;
+import { reminderKind } from "@/lib/reminders";
 
 type InvoiceWithTenant = {
   id: string;
@@ -65,12 +61,9 @@ export async function runDailyBilling() {
     if (!tenant) continue;
 
     const daysLeft = daysBetween(today, inv.due_date);
-    const shouldRemind =
-      REMINDER_DAYS.has(daysLeft) ||
-      (daysLeft < 0 && -daysLeft <= OVERDUE_MAX_DAYS && -daysLeft % OVERDUE_EVERY_DAYS === 0);
-    if (!shouldRemind) continue;
+    const kind = reminderKind(daysLeft);
+    if (!kind) continue;
 
-    const kind = daysLeft >= 0 ? `pengingat_h-${daysLeft}` : `terlambat_${-daysLeft}`;
     const { count } = await supabase
       .from("notifications_log")
       .select("id", { count: "exact", head: true })
